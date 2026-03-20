@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Phonk Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- tiny inline favicon to avoid 404 -->
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+
+<body>
+    <header class="topbar glass">
+        <h1 class="logo">Phonk Gallery</h1>
+        <div class="header-actions">
+            <button id="exploreBtn" class="glass-btn small" onclick="window.location.href='songs.html'">
+                Explore ▸
+            </button>
+
+        </div>
+    </header>
+
+    <main class="player glass" id="player">
+        <div class="cover-wrap">
+            <img id="cover" src="tracks/default.jpg" alt="Album cover" />
+            <div id="coverGlow" class="cover-glow"></div>
+            <div class="cover-overlay"></div>
+        </div>
+
+        <div class="meta">
+            <div id="title" class="title">Loading...</div>
+            <div id="artist" class="artist">—</div>
+        </div>
+
+        <canvas id="visualizerCanvas" aria-hidden="true"></canvas>
+
+        <div class="controls-row">
+            <div class="left-controls">
+                <button id="prevBtn" class="glass-btn">⏮</button>
+                <button id="playBtn" class="glass-btn">▶</button>
+                <button id="nextBtn" class="glass-btn">⏭</button>
+                <button id="shuffleBtn" class="glass-btn small">🔀</button>
+                <button id="loopBtn" class="glass-btn small">🔁</button>
+            </div>
+
+            <div class="right-controls">
+                <label class="slider">
+                    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+                    <svg class="volume" xmlns="http://www.w3.org/2000/svg" version="1.1"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0"
+                        viewBox="0 0 24 24" style="enable-background:new 0 0 512 512" xml:space="preserve">
+                        <g>
+                            <path
+                                d="M18.36 19.36a1 1 0 0 1-.705-1.71C19.167 16.148 20 14.142 20 12s-.833-4.148-2.345-5.65a1 1 0 1 1 1.41-1.419C20.958 6.812 22 9.322 22 12s-1.042 5.188-2.935 7.069a.997.997 0 0 1-.705.291z"
+                                fill="currentColor" data-original="#000000"></path>
+                            <path
+                                d="M15.53 16.53a.999.999 0 0 1-.703-1.711C15.572 14.082 16 13.054 16 12s-.428-2.082-1.173-2.819a1 1 0 1 1 1.406-1.422A6 6 0 0 1 18 12a6 6 0 0 1-1.767 4.241.996.996 0 0 1-.703.289zM12 22a1 1 0 0 1-.707-.293L6.586 17H4c-1.103 0-2-.897-2-2V9c0-1.103.897-2 2-2h2.586l4.707-4.707A.998.998 0 0 1 13 3v18a1 1 0 0 1-1 1z"
+                                fill="currentColor" data-original="#000000"></path>
+                        </g>
+                    </svg>
+                </label>
+            </div>
+        </div>
+
+        <div class="progress-row">
+            <span id="currentTime">0:00</span>
+            <input id="progress" type="range" min="0" max="100" value="0" />
+            <span id="durationTime">0:00</span>
+        </div>
+    </main>
+
+    <footer class="footer glass">
+        <div>© Unreal Studio</div>
+        <div>Contact: <a href="mailto:ceo.at.unrealstudio@gmail.com">ceo.at.unrealstudio@gmail.com</a></div>
+    </footer>
+
+    <audio id="audio" crossorigin="anonymous"></audio>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+            apiKey: "AIzaSyD05-dNa0tryo1lY74AWAfCWz9SygW-tC4",
+            authDomain: "unreal-31ecc.firebaseapp.com",
+            databaseURL: "https://unreal-31ecc-default-rtdb.firebaseio.com",
+            projectId: "unreal-31ecc",
+            storageBucket: "unreal-31ecc.firebasestorage.app",
+            messagingSenderId: "1037102179399",
+            appId: "1:1037102179399:web:59ef36ffa5bee3e5753d62",
+            measurementId: "G-2VPS3FPL0G"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

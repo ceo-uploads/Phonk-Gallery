@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Phonks</title>
+    <link rel="stylesheet" href="songs.css" />
+</head>
+
+<body>
+    <header class="topbar glass">
+        <h1 class="logo">Phonk Gallery</h1>
+        <a href="index.html" class="explore-btn">◂ Back to Player</a>
+    </header>
+
+    <main class="explore-container">
+        <!-- Search and Sort -->
+        <div class="search-sort-bar glass">
+            <input type="text" id="searchInput" placeholder="Search Phonk..." />
+            <select id="sortSelect">
+                <option value="title">Sort by Title</option>
+                <option value="artist">Sort by Artist</option>
+                <option value="random">Random</option>
+            </select>
+        </div>
+
+
+
+        <!-- Song List -->
+        <section class="song-list" id="songList"></section>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+    </main>
+
+    <footer class="footer glass">
+        <div>© Unreal Studio</div>
+        <div>
+            Contact: <a href="mailto:ceo.at.unrealstudio@gmail.com">ceo.at.unrealstudio@gmail.com</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
